@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ECE8E1" />
+  <title>함께 읽는 서재</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Gowun+Batang:wght@400&family=Hahmlet:wght@200;300;400;600;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- 스크립트가 뜨기 전 첫 화면: 독서등 하나 -->
+  <div id="root"><div class="boot"><span>함께 읽는 서재</span></div></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink-bleed" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

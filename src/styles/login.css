@@ -1,0 +1,51 @@
+/* 방명록 — 다른 페이지와 같은 머리말 + 한 장의 카드 (01 이름 · 02 취향) */
+.login { height: calc(100svh - var(--mast-h)); display: flex; flex-direction: column; gap: var(--sp-5); padding-bottom: var(--sp-6); overflow: hidden }
+.login-head { flex: none }
+.gb { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-card); overflow: hidden }
+.gb-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: var(--card-pad) }
+.gb-col + .gb-col { border-left: 1px solid var(--line) }
+.gb-row { display: flex; justify-content: space-between; align-items: baseline }
+.gb-step { margin: 0; font: 500 13px/1 var(--f-sans); color: var(--ivory-muted); letter-spacing: .02em }
+.gb-step b { margin-right: 8px; font: 600 13px/1 var(--f-display-en); color: var(--accent) }
+.gb-count { margin: 0; font: 400 13px/1 var(--f-sans); color: var(--ivory-faint) }
+.gb-count b { font: 600 15px/1 var(--f-display-en); color: var(--accent) }
+.gb-h { margin: var(--sp-3) 0 0; font: 500 clamp(20px, 1.9vw, 26px)/1.35 var(--f-display-ko); letter-spacing: -.02em; color: var(--ivory) }
+.gb-cap { font-size: 12px; color: var(--ivory-faint) }
+
+/* 이름 줄: 손글씨 잉크 */
+.g-line { position: relative; display: block; margin-top: clamp(16px, 4vh, 40px); min-height: 64px; border-bottom: 1px solid var(--line-strong); cursor: text; transition: border-color .2s }
+.g-ink, .g-ph { font: 400 46px/64px var(--f-hand); color: var(--ink) }
+.g-ph { position: absolute; left: 0; top: 0; color: rgba(22,22,22,.18) }
+.g-line input { position: absolute; inset: 0; opacity: 0; font-size: 16px; caret-color: transparent; border: 0 }
+.g-line .nib { left: 0; top: 0 }
+.g-line:focus-within { border-bottom-color: var(--accent) }
+.g-social { margin-top: auto; padding-top: var(--sp-5); display: grid; gap: var(--sp-2) }
+.g-social div { display: flex; gap: var(--sp-2); flex-wrap: wrap }
+.stamp { min-height: var(--ctl-sm); padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--bg); font: 400 13px/1 var(--f-sans); color: var(--ivory-faint); cursor: not-allowed }
+
+/* 취향 서가 — 납작한 색 면 책등, 얇은 바닥선 */
+.g-shelf { flex: 1; min-height: 120px; display: flex; align-items: flex-end; gap: 6px; margin-top: var(--sp-5); padding-top: 36px; border-bottom: 1px solid var(--ivory) }
+.g-spine { position: relative; flex: 1 1 0; min-width: 0; height: var(--sh); max-height: 240px; border-radius: 6px 6px 0 0; display: flex; justify-content: center; padding-top: 14px; color: #fff;
+  transition: opacity .25s, box-shadow .25s; z-index: 0 }
+.g-spine.light { color: var(--ivory); box-shadow: inset 0 0 0 1px var(--line-strong) }
+.g-spine span { writing-mode: vertical-rl; font: 500 13px/1.2 var(--f-sans); letter-spacing: .04em; white-space: nowrap }
+.g-shelf:has(.on) .g-spine:not(.on) { opacity: .45 }
+.g-spine:hover { opacity: 1 !important }
+.g-spine.on { z-index: 2; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent), 0 16px 24px -12px rgba(22,22,22,.4) }
+.g-spine.on::before { content: attr(data-order); position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font: 600 12px/1 var(--f-display-en) }
+.g-note { margin: var(--sp-3) 0 0 }
+
+/* 카드 바닥: 안내는 왼쪽, 주 버튼은 오른쪽 */
+.gb-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-4) var(--card-pad); border-top: 1px solid var(--line); background: var(--bg) }
+.login-warn { margin: 0; font-size: 14px; color: var(--ivory-muted) }
+.login-go.wait { opacity: .5 }
+
+@media (max-width: 639px) {
+  .login { height: auto; overflow: visible }
+  .gb { grid-template-columns: 1fr; grid-template-rows: auto }
+  .gb-col + .gb-col { border-left: 0; border-top: 1px solid var(--line) }
+  .g-shelf { min-height: 0; height: 180px; flex: none }
+  .g-social { display: none }
+  .gb-foot { flex-direction: column-reverse; align-items: stretch; text-align: center }
+}

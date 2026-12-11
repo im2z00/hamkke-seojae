@@ -1,0 +1,104 @@
+/* ─────────────────────────────────────────────
+   함께 읽는 서재 — 디자인 토큰 (01_프롬프트 4장)
+   ───────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  /* 기본(어두움): 'Hello, Reader' — 먹빛 바탕, 붉은 헤드라인, 가는 흰 한글, 색 면 블록 */
+  --bg: #141414;
+  --surface-1: #1C1C1C;
+  --surface-2: #242423;
+  --panel: rgba(28,28,28,.94);
+  --scrim: rgba(0,0,0,.62);
+  --line: rgba(237,236,232,.10);
+  --line-strong: rgba(237,236,232,.26);
+  --ivory: #EDECE8;
+  --ivory-muted: #A3A19B;
+  --ivory-faint: #6D6B66;
+  --white-warm: #FFFFFF;
+  --gold: #EDECE8;
+  --gold-light: #EDECE8;
+  --gold-deep: #8E6F35;
+  --on-accent: #141414;
+  --accent: #C93A2E;
+  --lamp: #F7E9BD;
+  --paper: #F1EDE4;
+  --paper-shade: #DCD7CB;
+  --ink: #2A211A;
+  --ink-fresh: #1C1713;
+  --note-yellow: #F1DD9C;
+  --note-rose: #EFC4B5;
+  --note-sage: #C0D8B4;
+  --note-lilac: #D3C6EB;
+  --spoiler-veil: rgba(0,0,0,.78);
+  --vignette: rgba(0,0,0,0);
+  --night: var(--bg);
+  --night-ink: var(--ivory);
+  --block-plum: #654A84;
+  --block-red: #B8352B;
+  --block-forest: #213D2F;
+  --art-bg: #3a3936;
+  /* 밝은 지면 값 (다크 모드 없음 — 뷰어가 data-theme=dark를 줘도 바뀌지 않음) */
+  --bg: #ECE8E1;
+  --surface-1: #FBFAF7;
+  --surface-2: #E1DBD1;
+  --panel: rgba(251,250,247,.94);
+  --scrim: rgba(236,232,225,.72);
+  --line: rgba(22,22,22,.10);
+  --line-strong: rgba(22,22,22,.28);
+  --ivory: #161616;
+  --ivory-muted: #5E5C57;
+  --ivory-faint: #9A978F;
+  --white-warm: #0B0B0B;
+  --gold: #161616;
+  --gold-light: #161616;
+  --on-accent: #FFFFFF;
+  --accent: #C42F24;
+  --spoiler-veil: rgba(22,22,22,.8);
+  --art-bg: #cfc8bb;
+}
+/* 밝음: 같은 지면의 낮 버전 — 따뜻한 베이지, 먹색 글씨, 같은 붉은 헤드라인과 색 면 */
+:root {
+  /* 책등 바탕 */
+  --sp-ink: #1D1A17;
+  --sp-burgundy: #4A2B28;
+  --sp-olive: #3D4232;
+  --sp-navy: #232B3A;
+  --sp-leather: #5A3F2B;
+  --sp-ivory: #E6DCC6;
+
+  /* 타이포 */
+  --f-display-en: 'Fraunces', 'Hahmlet', serif;           /* 잡지 헤드라인 — 가로획도 두툼한 낮은 대비 세리프 */
+  --f-serif-en: 'Fraunces', 'Hahmlet', serif;
+  --f-display-ko: 'Hahmlet', 'Gowun Batang', serif;        /* 200~300으로 가늘게 */
+  --f-body: 'Hahmlet', 'Gowun Batang', serif;
+  --f-mono: 'Hahmlet', 'Gowun Batang', serif;   /* 라벨·버튼·목차도 한 글꼴로 */
+  --f-sans: 'Hahmlet', 'Gowun Batang', serif;
+  --f-hand: 'Nanum Namu Jeongwon', 'Nanum Pen Script', 'Gowun Batang', cursive;
+
+  /* 간격(4px 배수) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 120px;
+  /* ── 레이아웃 시스템 (모든 페이지 공통) ── */
+  --page-x: clamp(16px, 3vw, 40px);      /* 좌우 여백: 머리띠·본문·하단 바 모두 같은 값 */
+  --page-max: 1600px;
+  --mast-h: 72px;                        /* 머리띠 높이(본문 시작선) */
+  --page-top: clamp(24px, 4vh, 40px);    /* 머리띠 아래 첫 요소까지 */
+  --page-bottom: 72px;
+  --rail: 40px;                          /* 오른쪽 인덱스 탭 자리 */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px;
+  --gutter: var(--page-x);
+  /* 컨트롤 높이 3단계 */
+  --ctl-sm: 32px; --ctl: 40px; --ctl-lg: 48px;
+  /* 카드 */
+  --r-card: 16px; --card-pad: clamp(24px, 2.8vw, 40px);
+  --shadow-card: 0 1px 0 rgba(22,22,22,.04), 0 30px 60px -40px rgba(22,22,22,.35);
+
+  /* 모서리 · 그림자 */
+  --r-paper: 2px; --r-panel: 6px; --r-pill: 999px;
+  --shadow-paper: 0 1px 0 rgba(0,0,0,.18), 0 18px 40px -18px rgba(0,0,0,.45);
+  --glow-gold: 0 0 0 1px var(--line);
+
+  /* 모션 */
+  --ease-paper: cubic-bezier(.2,.8,.2,1);
+  --ease-ink: cubic-bezier(.65,0,.35,1);
+  --t-short: 200ms; --t-mid: 560ms; --t-big: 1100ms;
+}

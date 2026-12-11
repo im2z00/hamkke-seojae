@@ -1,0 +1,7 @@
+.ink { white-space: pre-wrap; word-break: break-all }
+.ink-ch { display: inline-block; animation: ink-in 120ms var(--ease-ink) both }
+.ink-wet { display: inline-block; animation: ink-dry 600ms ease-out both }
+@keyframes ink-in { from { clip-path: inset(-20% 100% -20% 0); filter: blur(1.5px); opacity: .4 } to { clip-path: inset(-20% -10% -20% 0); filter: blur(0); opacity: 1 } }
+@keyframes ink-dry { 0% { color: var(--ink-fresh); filter: url(#ink-bleed); text-shadow: 0 0 1.5px rgba(28,23,19,.55) } 99% { filter: url(#ink-bleed) } 100% { color: var(--ink); filter: none; text-shadow: none } }
+.ink-caret { display: inline-block; width: 0; height: 1em; vertical-align: baseline }
+.nib { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 50% 100%; filter: drop-shadow(2px 4px 3px rgba(0,0,0,.35)); transition: transform .12s var(--ease-paper) }

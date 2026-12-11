@@ -1,0 +1,84 @@
+/* ── 책등 ───────────────────────────── */
+.face {
+  position: relative; display: flex; flex-direction: column; align-items: center; overflow: hidden;
+  background-color: var(--bg); color: var(--fg); border-radius: 2px 2px 1px 1px;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.07) 18%, rgba(255,255,255,0) 40%, rgba(0,0,0,.12) 82%, rgba(0,0,0,.4)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 0 rgba(0,0,0,.35);
+}
+.face .sf-title { writing-mode: vertical-rl; font-family: var(--f-display-ko); line-height: 1; letter-spacing: .02em; flex: 1; display: flex; align-items: center; justify-content: center; white-space: nowrap }
+.face .sf-pub { writing-mode: vertical-rl; font: 400 10px/1 var(--f-body); opacity: .72; padding: 8px 0 12px; letter-spacing: .02em }
+.face .sf-author { writing-mode: vertical-rl; font: 400 11px/1 var(--f-body); opacity: .82; padding: 6px 0; letter-spacing: .02em }
+
+/* A. classic — 고전 장정: 둥근 순위 + 금박 괘선 */
+.st-classic { padding-top: 14px }
+.st-classic .sf-rank { font: italic 500 17px/1 var(--f-display-en); width: 24px; height: 24px; border: 1px solid var(--rule); border-radius: 50%; display: grid; place-items: center }
+.st-classic .sf-rule { width: 62%; height: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-top: 3px; margin: 10px 0 }
+.st-classic .sf-title { font-weight: 600 }
+
+/* B. bold — 굵은 띠와 무거운 세로 제목 */
+.st-bold .sf-band { width: 100%; height: 56px; background: var(--fg); color: var(--bg); display: grid; place-items: center; margin-bottom: 8px }
+.st-bold .sf-rank { font: italic 600 26px/1 var(--f-display-en) }
+.st-bold .sf-title { font-weight: 800; letter-spacing: -.02em }
+
+/* C. label — 종이 라벨을 붙인 문고본 */
+.st-label { padding-top: 12px }
+.st-label .sf-no { font: 500 9px/1 var(--f-mono); letter-spacing: .02em; opacity: .8 }
+.st-label .sf-bars { width: 70%; height: 12px; margin: 8px 0; background: repeating-linear-gradient(180deg, var(--rule) 0 1px, transparent 1px 4px) }
+.st-label .sf-label { flex: 1; width: 76%; display: flex; justify-content: center; padding: 10px 0; background: #EFE6D2; color: #2A211A; box-shadow: 0 1px 2px rgba(0,0,0,.3) }
+.st-label .sf-title { font-family: var(--f-body); font-weight: 700 }
+
+/* ── 앞표지 ───────────────────────────── */
+.cover {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 9% 10% 8%; overflow: hidden;
+  background-color: var(--bg); color: var(--fg); border-radius: 2px 6px 6px 2px;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.4) 0, rgba(255,255,255,.08) 3%, transparent 7%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), var(--shadow-paper);
+}
+.cover::after { content: ''; position: absolute; inset: 5%; border: 1px solid var(--rule); pointer-events: none }
+.cv-top { font: 500 11px/1.4 var(--f-mono); letter-spacing: .02em; opacity: .7 }
+.cv-title { margin-top: auto; font: 600 clamp(28px, 3.4vw, 54px)/1.12 var(--f-display-ko); letter-spacing: -.01em; text-wrap: balance }
+.cv-rule { width: 40%; border-top: 1px solid var(--rule); margin: 18px 0 14px }
+.cv-author { font: 500 16px/1.4 var(--f-body) }
+.cv-pub { font: italic 400 15px/1.4 var(--f-display-en); opacity: .7; margin-top: 2px }
+
+/* ── 3D 책 ───────────────────────────── */
+.b3d { position: relative; transform-style: preserve-3d; will-change: transform }
+.b3d-f { position: absolute; left: 0; top: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+.b3d-f > .cover { width: 100%; height: 100%; box-shadow: none; border-radius: 1px 3px 3px 1px }
+.b3d .cv-title { font-size: calc(var(--cw) * .12) }
+.b3d .cv-author { font-size: max(10px, calc(var(--cw) * .045)) }
+.b3d .cv-pub { font-size: max(10px, calc(var(--cw) * .042)) }
+.b3d .cv-top { font-size: max(8px, calc(var(--cw) * .032)) }
+.b3d-spine > .face { width: 100% !important }
+.b3d-edge { background: repeating-linear-gradient(90deg, #efe9da 0 1px, #d6cfbd 1px 2px); box-shadow: inset 0 0 6px rgba(0,0,0,.12) }
+.b3d-top { left: 2px; background: repeating-linear-gradient(0deg, #efe9da 0 1px, #d6cfbd 1px 2px) }
+.painting { position: absolute; inset: 0; width: 100%; height: 100% }
+
+/* 표지 그림: 책마다 다른 장정 무늬 (CSS로만 — 가볍게) */
+.cv-art { position: relative; display: block; width: 100%; flex: 1; margin: 8% 0 6%; min-height: 0 }
+.cv-classic .cv-art { background: repeating-radial-gradient(circle at 50% 60%, transparent 0 9px, var(--rule) 9px 10px); -webkit-mask-image: radial-gradient(circle at 50% 60%, #000 30%, transparent 62%); mask-image: radial-gradient(circle at 50% 60%, #000 30%, transparent 62%) }
+.cv-bold .cv-art { background: repeating-linear-gradient(-28deg, var(--fg) 0 2px, transparent 2px 14px); opacity: .9; display: grid; place-items: center; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule) }
+.cv-bold .cv-art b { font: 500 calc(var(--cw, 300px) * .42)/1 var(--f-display-en); color: var(--fg); background: var(--bg); padding: 0 .12em; letter-spacing: -.04em }
+.cv-label .cv-art { margin: 10% 8%; width: auto; background: #EFE6D2; box-shadow: 0 1px 2px rgba(0,0,0,.25); background-image: repeating-linear-gradient(180deg, transparent 0 11px, rgba(42,33,26,.18) 11px 12px) }
+.cover .cv-title { margin-top: 0 }
+
+.cover-img { padding: 0 } .cover-img::after { display: none } .cover-img img { width: 100%; height: 100%; object-fit: cover; display: block }
+
+/* 실제 표지 이미지 */
+.face-img { padding: 0; background: #222 }
+.face-img img { width: 100%; height: 100%; object-fit: fill; display: block }
+.face-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.08) 22%, transparent 45%, rgba(0,0,0,.18)); pointer-events: none }
+.cover-img { border-radius: 1px 3px 3px 1px; overflow: hidden }
+.cover-img::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.12) 2.5%, transparent 6%); pointer-events: none }
+.b3d-back img { width: 100%; height: 100%; object-fit: cover; display: block }
+
+.b3d-flags { position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none }
+.b3d-flags i { position: absolute; bottom: -8px; width: max(16px, calc(var(--cw) * .07)); border: 1px solid rgba(0,0,0,.12); border-radius: 1px 1px 0 0; box-shadow: 0 -1px 3px rgba(0,0,0,.25); transform-origin: bottom }
+/* 쪽지 깃발: 책 가운데 면에 꽂혀 양면 모두 보임 (표지/책등 뒤로 아랫부분이 가려짐) */
+.b3d-flags { transform-style: preserve-3d }
+.b3d-flags i { width: 16px; bottom: -14px; backface-visibility: visible }
+.b3d-flags.side i { width: 9px }

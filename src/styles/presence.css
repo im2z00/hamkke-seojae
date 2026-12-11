@@ -1,0 +1,45 @@
+.presence { position: fixed; inset: 0; pointer-events: none; z-index: 80 }
+.cur { position: fixed; left: 0; top: 0; will-change: transform; display: flex; align-items: flex-start; gap: 2px }
+.cur svg { filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)) }
+.cur-tag {
+  margin-top: 14px; padding: 2px 9px 3px; border-radius: 999px; white-space: nowrap;
+  background: var(--c); border: 1px solid rgba(25,23,21,.28); color: #191715; font: 400 12px/1.3 var(--f-body);
+}
+.ripple { position: fixed; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 1.5px solid; border-radius: 50%; animation: ripple .7s var(--ease-paper) forwards }
+@keyframes ripple { from { transform: scale(.4); opacity: 1 } to { transform: scale(2.6); opacity: 0 } }
+
+.bubble { position: fixed; left: 0; top: 0; transform: translate3d(calc(var(--bx, -999px) + 18px), calc(var(--by, -999px) + 46px), 0); pointer-events: auto; will-change: transform }
+.bubble-in {
+  max-width: 240px; padding: 8px 14px 10px; border-radius: 4px 16px 16px 16px; background: var(--panel);
+  border: 1px solid var(--line-strong); box-shadow: inset 3px 0 0 var(--c); color: var(--ivory); font: 400 15px/1.45 var(--f-body);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.7); animation: rise .26s var(--ease-paper) both
+}
+@keyframes rise { from { transform: translateY(8px) } to { transform: none } }
+.bubble-who { display: block; font: 500 10px/1.4 var(--f-sans); letter-spacing: .02em; color: var(--ivory-muted); margin-bottom: 2px }
+.bubble.mine .bubble-in { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent) }
+.bubble-veil { display: grid; min-width: 210px; white-space: nowrap; text-align: left; font-size: 14px; color: var(--ivory-muted); cursor: pointer }
+.bubble-veil > * { grid-area: 1/1 }
+.bubble-veil .blurred { filter: blur(8px); opacity: .5; user-select: none }
+.bubble.veiled .bubble-in { border-style: dashed }
+
+.bubbles-top { position: fixed; top: 10px; left: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; align-items: center }
+.bubble.as-toast { position: static; transform: none }
+.bubble.as-toast .bubble-in { max-width: 92vw }
+
+.my-chat { position: fixed; pointer-events: auto; z-index: 2 }
+.my-chat input { width: 260px; min-height: 44px; padding: 0 16px; border-radius: 4px 16px 16px 16px; border: 1px solid var(--gold); background: var(--panel); color: var(--white-warm); font-size: 16px; outline: none; box-shadow: var(--glow-gold) }
+
+.demo-drawer { position: fixed; left: 0; bottom: 56px; z-index: 2; display: flex; align-items: stretch; pointer-events: auto }
+.demo-label { display: flex; align-items: center; gap: 10px; pointer-events: auto; padding: 8px 12px 8px 16px; border-radius: 0; background: var(--panel); border: 1px solid var(--line-strong); border-left: 0; backdrop-filter: blur(6px) }
+.demo-handle { width: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px 0; border-radius: 0 10px 10px 0; background: var(--panel); border: 1px solid var(--line-strong); border-left: 0; color: var(--ivory-muted); font: 400 11px/1 var(--f-sans); backdrop-filter: blur(6px) }
+.demo-handle span { writing-mode: vertical-rl }
+.demo-handle:hover { color: var(--ivory) }
+.demo-label .mono { font-size: 11px; display: inline-flex; align-items: center; gap: 8px }
+.demo-label .hint { color: var(--ivory-faint); opacity: .7; border-left: 1px solid var(--line); padding-left: 10px }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(208,40,30,.18) }
+@media (max-width: 1023px) { .demo-drawer { bottom: 110px } .demo-label .hint { display: none } }
+
+/* 가상 독자가 멈춘 책등은 살짝 뽑힌다 */
+.ghost-pull { --pull: -10px }
+
+.demo-drawer.on-book { display: none } /* 책 화면에서는 조작 줄과 겹치지 않게 숨김 */

@@ -1,0 +1,95 @@
+/* ─────────────────────────────────────────────
+   디자인 시스템 — 공통 레이아웃 · 컨트롤 (모든 페이지에 마지막으로 적용)
+   규칙
+   1. 좌우 여백은 --page-x 하나. 머리띠·본문·하단 바·고정 버튼이 같은 세로선에 선다.
+   2. 페이지 머리말은 .page-head: 빨간 영문 제목 + 한 줄 설명, 아래 1px 선.
+   3. 컨트롤 높이는 32 / 40 / 48 세 단계. 글자 13 / 14 / 16.
+   4. 버튼 순서: 보조는 왼쪽, 주(채운) 버튼은 오른쪽 끝. 카드·패널 안의 버튼 묶음은 오른쪽 아래.
+   5. 화면에 고정된 버튼은 오른쪽 아래, --page-x / --sp-5 만큼 띄운다.
+   ───────────────────────────────────────────── */
+.route.has-mast { padding-top: var(--mast-h) }
+
+/* 페이지 틀 */
+.page-wrap { width: 100%; max-width: var(--page-max); margin: 0 auto; padding: var(--page-top) var(--page-x) var(--page-bottom) }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-6); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line) }
+.page-head .hello-sm { font-size: clamp(44px, 5vw, 80px) !important; line-height: .95 }
+.page-sub { margin: var(--sp-3) 0 0; font: 400 15px/1.5 var(--f-body); color: var(--ivory-muted) }
+.page-meta { margin: 0; font: 400 13px/1 var(--f-sans); color: var(--ivory-faint); white-space: nowrap }
+@media (min-width: 1024px) { .page-wrap { padding-right: calc(var(--page-x) + var(--rail)) } }
+
+/* 내 서재도 같은 틀 */
+.me { max-width: var(--page-max); padding: var(--page-top) var(--page-x) var(--page-bottom) }
+@media (min-width: 1024px) { .me { padding-right: calc(var(--page-x) + var(--rail)) } }
+.me-head { padding: 0 0 var(--sp-5); align-items: start }
+.me-head .hello-sm { font-size: clamp(44px, 5vw, 80px) !important; line-height: .95 }
+.me-tabs { margin-top: var(--sp-5) }
+.me-filters { padding: var(--sp-4) 0 0; gap: var(--sp-2) }
+.field { margin-top: var(--sp-5) }
+
+/* 펼친 책 · 필사 머리줄 */
+.bk-head { padding: var(--sp-2) var(--page-x) 0 }
+@media (min-width: 1024px) { .bk-head { padding-right: calc(var(--page-x) + var(--rail)) } }
+
+/* ── 버튼 ── */
+.btn { min-height: var(--ctl); padding: 0 20px; gap: var(--sp-2); font: 500 14px/1 var(--f-sans); letter-spacing: 0 }
+.btn-sm { min-height: var(--ctl-sm); padding: 0 14px; font-size: 13px }
+.btn-lg { min-height: var(--ctl-lg); padding: 0 28px; font-size: 16px }
+.seg { padding: 3px }
+.seg button { min-height: calc(var(--ctl) - 8px); padding: 0 14px; font-size: 13px }
+.seg-sm button { min-height: calc(var(--ctl-sm) - 6px); padding: 0 10px }
+
+/* 같은 역할 = 같은 크기 */
+.bk-back { min-height: var(--ctl); padding: 0 18px 0 14px; font: 500 14px/1 var(--f-sans) }
+.bk-actions .btn, .book-acts button { min-height: var(--ctl); padding: 0 20px; font: 500 14px/1 var(--f-sans) }
+.book-acts { gap: var(--sp-2) }
+.book-acts.on-feat { right: var(--page-x); bottom: var(--sp-7) }
+.dock-turn .btn, .dock-prog .btn { min-height: var(--ctl-sm); font-size: 13px }
+.dock-prog input, .prog-num input { min-height: var(--ctl-sm) }
+.cat-sort button, .mast-pill, .stamp, .bp-more, .g-chip { min-height: var(--ctl-sm); display: inline-flex; align-items: center; font-size: 13px }
+.cat-sort { gap: var(--sp-2) !important }
+.me-mode .btn { min-height: var(--ctl); font-size: 14px }
+.ob-cta, .login-go { min-height: var(--ctl-lg); padding: 0 28px; font-size: 16px }
+.ce-actions, .nm-actions { gap: var(--sp-2) }
+
+/* 화면 고정 버튼: 오른쪽 아래 한 자리 */
+.ob-controls { right: var(--page-x); bottom: var(--sp-5); gap: var(--sp-2) }
+.ob-controls .btn { min-height: var(--ctl); font-size: 14px }
+@media (max-width: 767px) { .ob-controls { left: var(--page-x); right: var(--page-x) } }
+
+/* 입력 */
+.foot-form input, .bp-pop input { min-height: var(--ctl) }
+.login.page-wrap { padding-bottom: var(--sp-6); padding-right: var(--page-x) }
+
+/* 서재 표지: 제목·스크롤 안내·하단 정보가 겹치지 않게 한 줄기 흐름으로 (안내와 정보는 늘 본문 아래) */
+.intro { justify-content: flex-start; padding: var(--page-top) var(--page-x) var(--sp-5) }
+.intro-grid { margin: auto 0 }
+.intro .scroll-hint { position: relative; bottom: auto; left: auto; right: auto; margin: var(--sp-6) auto 0; flex: none }
+.intro-meta { position: relative; left: auto; right: auto; bottom: auto; margin-top: var(--sp-5); flex: none }
+@media (max-width: 600px) { .intro .scroll-hint { bottom: auto } }
+
+/* 펼친 책 · 필사: 한 화면에 고정 (페이지 자체는 스크롤하지 않음) */
+.route:has(> .bk) { height: 100svh; min-height: 0; overflow: hidden }
+/* 방명록: 좁은 창에서도 한 화면 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .gb-col { padding: var(--sp-5) }
+  .gb-h { font-size: 18px }
+  .g-shelf { gap: 3px; padding-top: 30px }
+  .g-spine span { font-size: 11px }
+  .g-social .stamp { padding: 0 10px }
+  .gb-foot { padding: var(--sp-3) var(--sp-5) }
+}
+
+/* 서재 전체 서가: 책은 정렬 버튼 아래로, '자세히 · 책 펼치기' 위아래 여백은 좁게 */
+.book-acts.on-cat { bottom: var(--acts-b, 32px) !important }
+.cat-pin .shelf3d { margin-top: auto }
+
+/* 펼친 책: 화면 높이에 맞추고, 아래는 조작 줄 높이만큼 비워 책이 머리줄과 진도 막대 사이 한가운데에 오게 */
+.bk { height: calc(100svh - var(--mast-h)); min-height: 0; padding-bottom: var(--dock-h, 120px) !important }
+.bk-stage { padding: 0; min-height: 0 }
+
+/* 지금 메뉴 표시: 글자 위·아래가 아니라 글자 앞 빨간 중간점 (• 서재) — 서가 제목 줄의 빨간 점과 같은 모양 */
+.rib { display: flex !important; align-items: center; justify-content: center; gap: 6px }
+.rib[aria-current=page]::before { position: static !important; top: auto; width: 5px; height: 5px; flex: none }
+.mast-nav a { display: inline-flex; align-items: center; gap: 6px }
+.mast-nav a[aria-current]::after { content: none }
+.mast-nav a[aria-current]::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none }

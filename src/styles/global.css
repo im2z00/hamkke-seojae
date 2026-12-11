@@ -1,0 +1,102 @@
+/* VOICE   : 조용하고 경건한 오래된 책방. 말수 적고, 손으로 만지는 감각이 많다.
+   IDEA    : 사이트 전체가 '한 권의 책과 그 책에 붙은 쪽지들'처럼 행동한다.
+   PICTURE : 서가의 책등, 펼친 종이, 손글씨 쪽지, 떠다니는 이름표 커서.
+   COLOUR  : 'Hello, Reader' — 먹빛(#141414) 바탕에 붉은 헤드라인, 가는 흰 한글, 보라·빨강·초록 색 면. 밝은 모드는 같은 문법의 베이지 지면.
+   TYPE    : 영문 헤드라인 Fraunces 500–600(붉은색, 광학 크기 고정으로 가로획 두툼), 한글은 모두 Hahmlet, 손글씨는 나눔손글씨 나무정원. */
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100%; background: var(--bg) }
+html.lenis, html.lenis body { height: auto }
+.lenis.lenis-smooth { scroll-behavior: auto !important }
+body {
+  margin: 0; background: var(--bg); color: var(--ivory);
+  font: 300 17px/1.75 var(--f-body); font-variant-numeric: oldstyle-nums;
+  overflow-x: clip; -webkit-font-smoothing: antialiased; cursor: default;
+}
+@media (max-width: 767px) { body { font-size: 16px } }
+::selection { background: rgba(201,164,92,.35); color: var(--white-warm) }
+button, input, textarea, select { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 0; padding: 0 }
+a { color: inherit }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+.mono { font: 500 12.5px/1.4 var(--f-mono); letter-spacing: .02em; text-transform: uppercase; color: rgba(22,22,22,.72) }
+.ital { font-family: var(--f-serif-en); font-style: italic; font-weight: 500 }
+.accent-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle }
+.hand { font-family: var(--f-hand); font-size: 28px; line-height: 1.4 }
+.display-en { font: 500 clamp(56px, 8vw, 140px)/.95 var(--f-display-en); letter-spacing: -.03em }
+.display-ko { font: 300 clamp(40px, 5.6vw, 96px)/1.1 var(--f-display-ko); letter-spacing: -.01em }
+.title { font: 600 clamp(26px, 2.6vw, 44px)/1.25 var(--f-display-ko) }
+
+/* 버튼: 알약 모양 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding: 0 20px;
+  border-radius: var(--r-pill); border: 1px solid var(--line-strong); color: var(--ivory); background: transparent;
+  font: 500 12px/1 var(--f-sans); letter-spacing: .02em; transition: background .2s, color .2s, transform .2s var(--ease-paper);
+}
+.btn:hover { background: var(--ivory); color: var(--bg) }
+.btn:active { transform: scale(.97) }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: var(--on-accent) }
+.btn-gold:hover { background: transparent; color: var(--gold) }
+.btn[disabled] { opacity: .4; pointer-events: none }
+
+/* 세그먼트 토글 (shadcn Toggle Group 대체) */
+.seg { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--panel); border: 1px solid var(--line-strong); backdrop-filter: blur(8px) }
+.seg button { min-height: 34px; padding: 0 14px; border-radius: var(--r-pill); font: 400 13px/1 var(--f-sans); color: var(--ivory-muted); transition: color .2s, background .2s }
+.seg button[aria-pressed=true] { background: var(--ivory); color: var(--bg) }
+
+/* 스위치 */
+.switch { position: relative; width: 34px; height: 20px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line-strong); transition: background .2s }
+.switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--ivory-faint); transition: transform .22s var(--ease-paper), background .2s }
+.switch[aria-checked=true] { background: rgba(201,164,92,.25) }
+.switch[aria-checked=true]::after { transform: translateX(14px); background: var(--gold-light) }
+
+/* 공통 질감: 필름 그레인 + 비네팅 */
+.grain {
+  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+.vignette { position: fixed; inset: 0; z-index: 89; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--vignette) 100%) }
+
+/* 종이 질감 (재사용) */
+.paper {
+  background-color: var(--paper); color: var(--ink);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(142,111,53,.07), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(142,111,53,.06), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+.boot { position: fixed; inset: 0; display: grid; place-items: center; background: #ECE8E1 }
+.boot span { font: 600 40px/1 'Fraunces', serif; color: #C93A2E }
+
+.route { min-height: 100svh; position: relative }
+
+/* sonner 토스트 */
+[data-sonner-toaster] [data-sonner-toast] {
+  background: var(--panel) !important; color: var(--ivory) !important; border: 1px solid var(--line-strong) !important;
+  font-family: var(--f-body) !important; border-radius: var(--r-panel) !important; box-shadow: var(--glow-gold), var(--shadow-paper) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 200ms !important; transition-property: opacity !important }
+  .grain { animation: none }
+}
+
+
+.grain { mix-blend-mode: multiply; opacity: .05 }
+
+/* 모든 화면 공통 머리말: 붉은 영문 헤드라인 + 가는 한글 제목 + 본문 */
+.hello { margin: 0; font: 600 clamp(60px, 9vw, 160px)/.9 var(--f-display-en); color: var(--accent); letter-spacing: -.025em }
+.hello-sm { font-size: clamp(44px, 5.6vw, 92px) }
+.title-ko { margin: 0; font: 200 clamp(32px, 3.6vw, 56px)/1.08 var(--f-display-ko); letter-spacing: -.05em; color: var(--white-warm) }
+.route.has-mast { padding-top: 72px }
+
+/* Fraunces는 큰 글씨에서 가로획이 가늘어지는 광학 크기를 쓰므로, 작은 크기 디자인(두툼한 획)으로 고정 */
+:root { font-optical-sizing: none } * { font-variation-settings: 'opsz' 18, 'SOFT' 30 }
+/* 한국어는 단어 중간에서 줄바꿈하지 않음 (예: '트렌드 코/리아' 방지) */
+html, body { word-break: keep-all; overflow-wrap: break-word }

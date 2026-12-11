@@ -1,0 +1,83 @@
+/* 쪽지 140×120 — 페이지 크기에 맞춰 --ns로 비례 축소 */
+.note {
+  position: absolute; width: calc(140px * var(--ns, 1)); height: calc(120px * var(--ns, 1)); z-index: 4; padding: 0; text-align: left; color: var(--ink);
+  border-radius: 1px; box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 10px 18px -10px rgba(0,0,0,.55); transform-origin: 50% 0;
+  transition: box-shadow .2s var(--ease-paper); touch-action: none; cursor: grab;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.18), transparent 30%) !important;
+}
+.note:hover { box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 22px 30px -14px rgba(0,0,0,.7) }
+.note:active { cursor: grabbing }
+.tape { position: absolute; left: 50%; top: -8px; width: 46px; height: 15px; margin-left: -23px; background: rgba(239,230,210,.55); box-shadow: 0 1px 2px rgba(0,0,0,.15); transform: rotate(-3deg); backdrop-filter: blur(1px) }
+.note-body { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(14px * var(--ns, 1)) calc(12px * var(--ns, 1)) calc(8px * var(--ns, 1)); transition: filter .8s var(--ease-ink), opacity .8s }
+.note-text { flex: 1; font: 400 calc(27px * var(--ns, 1))/1.1 var(--f-hand); overflow: hidden; word-break: keep-all }
+.note-meta { padding-right: calc(16px * var(--ns, 1)); display: flex; justify-content: space-between; font: 400 calc(11px * var(--ns, 1))/1.3 var(--f-body); opacity: .7 }
+.sticker { font: 700 calc(42px * var(--ns, 1))/1 var(--f-display-en); color: var(--gold-deep) }
+.sticker.big { font-size: 96px }
+/* 모서리 들림 (호버 시 8°) */
+.curl { position: absolute; right: 0; bottom: 0; width: 0; height: 0; pointer-events: none; transition: width .22s var(--ease-paper), height .22s var(--ease-paper);
+  /* 접힌 귀퉁이: 같은 쪽지 색의 뒷면(조금 어둡게) + 접힘 그림자 — 색이 벗겨져 보이지 않게 */
+  background: linear-gradient(315deg, transparent 0 48%, color-mix(in srgb, var(--nc) 78%, #3a2f22) 49%, var(--nc) 75%);
+  box-shadow: -2px -2px 5px -2px rgba(0,0,0,.25); border-top-left-radius: 2px }
+.note:hover .curl, .note:focus-visible .curl { width: 22px; height: 22px }
+.note.mine { outline: 1px dashed rgba(142,111,53,.6); outline-offset: 3px }
+
+/* 스포일러 가림 */
+.note.locked { cursor: help }
+.note.locked .note-body { filter: blur(10px); opacity: .7 }
+.veil { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; text-align: center; background: var(--spoiler-veil); color: var(--ivory); font: 500 calc(11px * var(--ns, 1))/1.35 var(--f-mono); letter-spacing: .02em; transition: opacity .8s var(--ease-ink) }
+.note:not(.locked) .veil { opacity: 0; pointer-events: none }
+.note-ghost { position: absolute; width: calc(140px * var(--ns, 1)); height: calc(120px * var(--ns, 1)); border: 1px dashed rgba(42,33,26,.3); display: grid; place-items: center; font: 400 18px/1 var(--f-hand); color: rgba(42,33,26,.4) }
+.cluster { position: absolute; right: 6%; bottom: 7%; z-index: 5; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 13px/1 var(--f-mono) }
+
+/* 떼어낸 쪽지 카드 */
+.nm-scrim { position: fixed; inset: 0; z-index: 88; display: grid; place-items: center; padding: 20px; background: var(--scrim); backdrop-filter: blur(4px) }
+.nm-card { position: relative; width: min(520px, 92vw); padding: 44px 40px 30px; color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9); border-radius: 2px }
+.nm-card .tape { width: 90px; margin-left: -45px; top: -10px; height: 22px }
+.nm-label { margin: 0 0 18px; color: rgba(42,33,26,.6); letter-spacing: .02em; text-transform: none }
+.nm-text { margin: 0; font: 400 clamp(32px, 5vw, 46px)/1.2 var(--f-hand); word-break: keep-all; min-height: 2.4em }
+.nm-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-size: 15px }
+.nm-like { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(42,33,26,.3); color: var(--ink); font: 400 15px/1 var(--f-body); transition: border-color .2s, background .2s }
+.nm-like:hover { border-color: var(--accent) }
+.nm-like.on { border-color: var(--accent); background: rgba(201,58,46,.08); color: var(--accent) }
+.note-heart { display: inline-flex; align-items: center; gap: 3px } .note-heart.on { color: #a3362c }
+.nm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(42,33,26,.25) }
+.nm-actions .btn { color: var(--ink); border-color: rgba(42,33,26,.3); font-size: 14px; text-decoration: none }
+
+/* 쪽지 쓰기 */
+.composer { position: fixed; z-index: 87; width: 320px; padding: 18px; display: grid; gap: 12px; border-radius: var(--r-panel); background: var(--surface-1); border: 1px solid var(--line-strong); box-shadow: var(--shadow-paper), var(--glow-gold) }
+.composer p { margin: 0 }
+.seg-sm button { min-height: 32px; padding: 0 10px; font-size: 13px }
+.composer .seg { flex-wrap: wrap; border-radius: 14px }
+.composer-in { width: 100%; min-height: 56px; padding: 6px 12px; border: 0; border-radius: 2px; color: var(--ink); font: 400 28px/1.3 var(--f-hand); outline: none }
+.composer-in:focus { box-shadow: 0 0 0 2px var(--gold) }
+.composer-row { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ivory-muted); cursor: pointer }
+.chk input { accent-color: var(--gold); width: 16px; height: 16px }
+.stickers { display: flex; gap: 8px }
+.stickers button { width: 56px; height: 56px; border-radius: 2px; background: var(--note-rose); color: var(--gold-deep); font: 700 26px/1 var(--f-display-en) }
+.stickers button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--gold) }
+/* 긴 쪽지도 칸 안에: 최대 3줄, 넘치면 … (전체는 떼어서 보기) */
+.note-text { min-height: 0; flex: 0 1 auto; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: calc(23px * var(--ns, 1)); line-height: 1.08 }
+.note-text { margin-bottom: auto }
+/* 질문 쪽지 답글 */
+.nm-card { max-height: 92svh; overflow: auto }
+.nm-replies { margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(42,33,26,.25) }
+.nm-rk { margin: 0 0 8px; font: 600 13px/1 var(--f-body); color: rgba(22,22,22,.7) }
+.nm-replies ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 200px; overflow: auto }
+.nm-replies li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: baseline; padding: 8px 10px; background: rgba(255,255,255,.45); border-radius: 6px; font: 400 14px/1.45 var(--f-body) }
+.nm-replies li b { font-weight: 600; font-size: 13px }
+.nm-replies li time { font-size: 11px; color: rgba(22,22,22,.5) }
+.nm-replies li.me { background: rgba(255,255,255,.75) }
+.nm-replies form { display: flex; gap: 8px; margin-top: 10px }
+.nm-replies input { flex: 1; min-width: 0; min-height: 38px; padding: 0 12px; border: 1px solid rgba(42,33,26,.3); border-radius: 999px; background: rgba(255,255,255,.6); font: 400 14px var(--f-body); color: var(--ink) }
+.nm-replies .btn { color: var(--ink); border-color: rgba(42,33,26,.3); font-size: 13px; min-height: 38px }
+@media (max-width: 600px) { .nm-replies li { grid-template-columns: auto 1fr } .nm-replies li time { display: none } }
+.note-icons { display: inline-flex; gap: 6px; align-items: center } .note-rep { font-size: 10px; opacity: .75 }
+.nm-replies li { justify-self: stretch; width: 100%; box-sizing: border-box }
+/* 쪽지 아래: 이름 없이 답글·하트 아이콘과 숫자만 */
+.note-meta { justify-content: flex-start }
+.note-icons { gap: 10px }
+.note-rep { display: inline-flex; align-items: center; gap: 3px; font-size: inherit; opacity: 1 }
+/* 가려진 쪽지: 회색 막 없이 쪽지 색 그대로 + 글자만 블러, 자물쇠와 쪽수만 작게 */
+.note.locked .note-body { opacity: 1 }
+.veil { background: none; color: rgba(22,22,22,.72); text-shadow: 0 0 6px rgba(255,255,255,.6) }

@@ -1,0 +1,22 @@
+/* 펼친 책 위 필사 메모지 */
+.memo-layer { position: fixed; inset: 0; z-index: 66; background: color-mix(in srgb, var(--bg) 45%, transparent); backdrop-filter: blur(1.5px) }
+.memo-pos { position: absolute; top: 52%; transform: translate(-50%, -50%); display: grid; gap: 14px; justify-items: center }
+.tr-sound { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ivory-muted) }
+.memo {
+  position: relative; width: min(560px, 90vw); height: 360px; padding: 46px 28px 34px 64px; border-radius: 2px; cursor: text;
+  box-shadow: var(--shadow-paper), 0 50px 80px -30px rgba(0,0,0,.85); transform-origin: 50% 50%;
+}
+/* 괘선 44px + 붉은 여백선 */
+.memo::before { content: ''; position: absolute; inset: 46px 0 34px 0; background: repeating-linear-gradient(180deg, transparent 0 43px, rgba(110,102,90,.32) 43px 44px); pointer-events: none }
+.memo::after { content: ''; position: absolute; top: 0; bottom: 0; left: 48px; width: 1px; background: rgba(160,60,50,.35); box-shadow: 3px 0 0 rgba(160,60,50,.18) }
+.memo-label { position: absolute; top: 16px; left: 64px; font-size: 11px; letter-spacing: .02em; text-transform: none; color: rgba(42,33,26,.55) }
+.memo-write { position: relative; height: 100%; overflow: hidden }
+.memo-ink, .memo-ph { font: 400 35px/44px var(--f-hand); color: var(--ink); display: block; margin-top: 1px }
+.memo-ph { position: absolute; inset: 0; color: rgba(42,33,26,.3) }
+.memo-ta { position: absolute; inset: 0; opacity: 0; resize: none; border: 0; caret-color: transparent; font-size: 16px; cursor: text }
+.memo-count { position: absolute; right: 20px; bottom: 10px; font-size: 11px; text-transform: none; color: rgba(42,33,26,.5) }
+.memo-count.full { color: rgba(160,60,50,.85) }
+.memo:focus-within { box-shadow: var(--shadow-paper), 0 50px 80px -30px rgba(0,0,0,.85), 0 0 0 2px var(--accent) }
+.memo-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; width: min(560px, 90vw); padding: 10px 12px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line-strong) }
+.memo-acts { display: flex; gap: 8px }
+@media (max-width: 600px) { .memo { padding-left: 52px; height: 320px } .memo::after { left: 38px } .memo-label { left: 52px } .memo-pos { top: 48% } }

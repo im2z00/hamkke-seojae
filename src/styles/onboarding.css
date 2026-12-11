@@ -1,0 +1,88 @@
+.ob { position: relative; height: 700vh }
+.ob-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center }
+.ob-lamp { position: absolute; left: 50%; top: -20vh; width: 120vmin; height: 120vmin; margin-left: -60vmin; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(242,213,138,.42) 0, rgba(242,213,138,.12) 30%, transparent 62%) }
+
+/* 책: 오른쪽 반에 닫힌 채로 시작, 표지가 왼쪽으로 열린다 */
+.ob-book { --pw: min(300px, 38vw, 30vh); position: relative; width: calc(var(--pw) * 2); height: calc(var(--pw) * 1.5); perspective: 1600px; transform-style: preserve-3d; filter: drop-shadow(0 40px 50px rgba(0,0,0,.6)); margin-top: -4vh }
+.ob-page { visibility: hidden; position: absolute; top: 0; width: 50%; height: 100%; padding: 12% 10%; overflow: hidden }
+.ob-page.left { left: 0; box-shadow: inset -16px 0 24px -16px rgba(60,40,20,.35) }
+.ob-page.right { left: 50%; box-shadow: inset 16px 0 24px -16px rgba(60,40,20,.35) }
+.ob-lines { display: flex; flex-direction: column; gap: 9px }
+.ob-lines i { height: 3px; background: var(--paper-shade); border-radius: 2px }
+.ob-write { position: absolute; left: 9%; top: 44%; display: inline-block; white-space: nowrap }
+.ob-ink { font: 400 clamp(18px, 2.2vw, 28px)/1 var(--f-hand); color: var(--ink); filter: url(#ink-bleed) }
+.ob-pen { position: absolute; top: -34px; margin-left: -6px; display: block }
+.ob-fan, .ob-cover { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; backface-visibility: visible }
+.ob-fan { box-shadow: inset 10px 0 20px -12px rgba(60,40,20,.4), -1px 0 0 rgba(0,0,0,.08) }
+.ob-cover { z-index: 5; transform-style: preserve-3d }
+.ob-cover > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+.ob-cv-front { display: flex; flex-direction: column; justify-content: flex-end; padding: 12%; border-radius: 1px 6px 6px 1px; color: #E3C887;
+  background: linear-gradient(90deg, rgba(0,0,0,.4), transparent 8%), #4A2B28; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05) }
+.ob-cv-in { transform: rotateY(180deg); box-shadow: inset -16px 0 24px -16px rgba(60,40,20,.35) }
+.ob-cover span { font: 600 clamp(20px, 2.6vw, 30px)/1.2 var(--f-display-ko) }
+.ob-cover i { position: absolute; inset: 6%; border: 1px solid rgba(227,200,135,.4) }
+.ob-note { position: absolute; z-index: 8; width: 26%; aspect-ratio: 7/6; padding: 6% 3% 3%; color: var(--ink); font: 400 clamp(18px, 2.2vw, 27px)/1.08 var(--f-hand); box-shadow: 0 8px 14px -8px rgba(0,0,0,.6); visibility: hidden; overflow: hidden }
+.ob-note .on-body { display: block }
+.ob-lock { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 6px; background: none; color: transparent; font: 500 10px/1.3 var(--f-mono); letter-spacing: .02em; visibility: hidden; opacity: 0 }
+.ob-slider { position: absolute; left: 50%; bottom: -64px; width: min(420px, 80vw); margin-left: min(-210px, -40vw); display: flex; align-items: center; gap: 12px; visibility: hidden; padding: 10px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line-strong) }
+.ob-slider .mono { font-size: 11px; white-space: nowrap }
+.ob-track { position: relative; flex: 1; height: 2px; background: var(--line-strong) }
+.ob-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 29%; background: var(--gold) }
+.ob-thumb { position: absolute; top: -6px; left: 29%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 12px var(--lamp) }
+.ob-pnum { color: var(--gold-light) !important; min-width: 4.5em }
+
+.ob-cur { position: absolute; z-index: 20; display: flex; align-items: flex-start; gap: 2px; visibility: hidden }
+.ob-bub { position: absolute; left: 20px; top: 34px; max-width: 220px; width: max-content; padding: 7px 12px; border-radius: 4px 14px 14px 14px; background: var(--panel); border: 1px solid var(--c); font: 400 14px/1.4 var(--f-body); color: var(--ivory); display: grid; visibility: hidden }
+.ob-bub > * { grid-area: 1/1 }
+.ob-bub .veil { visibility: hidden; opacity: 0; color: var(--ivory-muted) }
+
+.ob-shelf { visibility: hidden; position: absolute; left: 50%; bottom: 14vh; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 3px; overflow: hidden; padding-top: 30px; max-width: 94vw }
+.ob-spine { flex: none }
+.ob-plank { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(180deg, #5b412b, #24180f) }
+.ob-shelf .face { margin-bottom: 8px }
+
+/* 장면 문구: 비대칭 큰 타이포 — 장면마다 자리를 바꾼다 */
+.ob-copy { position: absolute; inset: 0; pointer-events: none }
+.oc { position: absolute; margin: 0; display: flex; flex-direction: column; visibility: hidden; max-width: 92vw }
+.ob-pin { padding-top: 64px }
+.oc-ko { font: 200 clamp(40px, 5.6vw, 96px)/1.05 var(--f-display-ko); letter-spacing: -.055em; color: var(--white-warm); text-wrap: balance }
+.oc-en { font: 500 clamp(28px, 3.2vw, 56px)/1 var(--f-display-en); color: var(--accent); margin-top: 6px }
+.pos-0 { left: 6vw; top: 10vh }
+.pos-1 { right: 6vw; top: 12vh; text-align: right; align-items: flex-end }
+.pos-2 { left: 6vw; bottom: 10vh }
+.pos-3 { right: 5vw; bottom: 12vh; text-align: right; align-items: flex-end }
+.pos-4 { left: 6vw; top: 9vh }
+.pos-5 { left: 50%; top: 12vh; text-align: center; align-items: center }
+.pos-5 .oc-ko { font-weight: 600; font-size: clamp(48px, 7vw, 120px) }
+.ob-cta { position: absolute; left: 50%; top: calc(12vh + clamp(80px, 11vw, 190px)); visibility: hidden; min-height: 52px; font-size: 17px; z-index: 30 }
+.ob-hint { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); margin: 0; font-size: 11px; animation: hint 2.4s ease-in-out infinite }
+@keyframes hint { 50% { opacity: .35; transform: translate(-50%, 4px) } }
+.ob-controls { position: fixed; right: 20px; bottom: 18px; z-index: 75; display: flex; gap: 8px }
+.ob-controls .btn { background: var(--panel); backdrop-filter: blur(6px); font-size: 14px; min-height: 40px }
+@media (max-width: 767px) {
+  .pos-0, .pos-2, .pos-4 { left: 5vw } .pos-1, .pos-3 { right: 5vw }
+  .ob-controls { left: 12px; right: 12px; justify-content: space-between }
+  .ob-bub { max-width: 160px; font-size: 13px }
+}
+
+/* 장면 문구가 책·쪽지에 묻히지 않게: 모든 문구를 책 위쪽 빈자리에, 크기 조금 줄이고 바탕색 테두리로 또렷하게 */
+.ob-copy { z-index: 20 }
+.oc-ko { font-size: clamp(34px, 4.2vw, 68px); font-weight: 300; text-shadow: 0 0 2px var(--bg), 0 0 18px var(--bg), 0 0 30px var(--bg) }
+.oc-en { font-size: clamp(20px, 2.1vw, 34px); margin-top: 8px; text-shadow: 0 0 2px var(--bg), 0 0 16px var(--bg) }
+/* 책 위·아래 문구가 책과 똑같은 간격(--g)을 두도록 책 위치(--bt 위끝, --bb 아래끝)에서 계산 */
+.ob-pin { --pw: min(300px, 38vw, 30vh); --bt: calc(32px + 48svh - var(--pw) * .75); --bb: calc(32px + 48svh + var(--pw) * .75); --g: clamp(24px, 4vh, 44px) }
+.ob-book { --pw: min(300px, 38vw, 30vh) }
+/* 문구는 모두 책 위에: 상단 선(64px)과 책 위끝(--bt) 사이 한가운데 → 위 간격 = 아래 간격 */
+.pos-0, .pos-1, .pos-4 { top: 64px; bottom: auto; height: calc(var(--bt) - 64px); justify-content: center }
+.pos-0, .pos-4 { left: 6vw; right: auto }
+.pos-1 { right: 6vw; left: auto }
+/* 책 아래 문구 (2·3장면): 책 아래끝에서 위 문구와 같은 간격 */
+.pos-2, .pos-3 { bottom: auto; top: calc(var(--bb) + var(--g)) }
+.pos-2 { left: 6vw; right: auto }
+.pos-3 { right: 6vw; left: auto }
+/* 마지막 장면: 제목 · 부제 · 버튼 · 서가 간격 정리 */
+.pos-5 { top: 11vh }
+.pos-5 .oc-ko { font-size: clamp(44px, 6vw, 96px); line-height: 1.05 }
+.ob-cta { top: calc(11vh + clamp(44px, 6vw, 96px) * 1.05 + clamp(20px, 2.1vw, 34px) + 40px); transform: translateX(-50%) }
+.ob-shelf { bottom: 16vh }
